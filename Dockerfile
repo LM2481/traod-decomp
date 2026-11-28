@@ -26,6 +26,7 @@ ENV PATH="/opt/ee-gcc2.96/compilers/ps2/ee-gcc2.96/bin:${PATH}"
 WORKDIR /workspace
 
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt \
+    && pip3 install --no-cache-dir git+https://github.com/matt-kempster/m2c.git
 
 CMD ["/bin/bash"]

@@ -10,5 +10,11 @@
     "src/**/*.hpp",
     "asm/**/*.s"
   ],
-  "units": []
+  "units": [
+    {
+      "name": "stub_test",
+      "target_path": "build/src/stub_test.o",
+      "base_path": "build/src/stub_test.o"
+    }
+  ]
 }
