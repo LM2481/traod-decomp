@@ -1,4 +1,14 @@
 // Tomb Raider: The Angel of Darkness (PAL - SLES_512.27) symbol table
+// CRT, newlib, and Core Design engine symbols
+crt0_start = 0x00100008; // type:func
+_exit = 0x001001F8; // type:func
+main = 0x0015BAA8; // type:func
+sysMemory_CheckPtr1 = 0x002006B0; // type:func
+sysMemory_CheckPtr2 = 0x002006F0; // type:func
+abort = 0x00225570; // type:func
+__assert = 0x00225580; // type:func
+fprintf = 0x0022C1A0; // type:func
+
 // Sony PS2 EE SDK (libkernl syscalls & libm)
 ResetEE = 0x00214710; // type:func
 SetGsCrt = 0x00214720; // type:func
