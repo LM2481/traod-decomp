@@ -1,0 +1,27 @@
+# Copyrighted game disc images, extracted binaries, and split outputs
+*.iso
+*.ISO
+*.bin
+*.BIN
+*.elf
+*.ELF
+SLES_*
+SLUS_*
+expected/
+iso/
+build/
+asm/
+assets/
+bin/
+
+# Build & Python artifacts
+build.ninja
+.ninja_log
+undefined_funcs_auto.txt
+undefined_syms_auto.txt
+include/macro.inc
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

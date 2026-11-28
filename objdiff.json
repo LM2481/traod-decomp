@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+  "custom_make": "ninja",
+  "build_target": true,
+  "build_base": true,
+  "watch_patterns": [
+    "src/**/*.c",
+    "src/**/*.cpp",
+    "src/**/*.h",
+    "src/**/*.hpp",
+    "asm/**/*.s"
+  ],
+  "units": []
+}

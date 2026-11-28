@@ -1,0 +1,96 @@
+name: "Tomb Raider: The Angel of Darkness (PAL - SLES_512.27)"
+sha1: 0ec58f7ac30fe2a3150dd3bebb8e8d9051562581
+options:
+  basename: SLES_512.27
+  target_path: expected/SLES_512.27
+  elf_path: expected/SLES_512.27
+  base_path: ../..
+  platform: ps2
+  compiler: EEGCC
+
+  asm_path: asm
+  src_path: src
+  build_path: build
+  create_asm_dependencies: true
+
+  ld_script_path: build/linker.ld
+  ld_dependencies: true
+  ld_legacy_generation: false
+
+  find_file_boundaries: true
+  gp_value: 0x0041C870
+
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: numeric
+
+  symbol_addrs_path:
+    - config/pal/symbol_addrs.txt
+  reloc_addrs_path:
+    - config/pal/reloc_addrs.txt
+
+  section_order:
+    - ".text"
+    - ".vutext"
+    - ".uncached"
+    - ".data"
+    - ".rodata"
+    - ".gcc_except_table"
+    - ".sdata"
+    - ".sbss"
+    - ".bss"
+
+segments:
+  - name: header
+    type: bin
+    start: 0x000000
+    vram: 0xF0000000
+
+  - name: main
+    type: code
+    start: 0x001000
+    vram: 0x00100000
+    subsegments:
+      - [0x001000, asm, main_pre]
+      - [0x005150, c, stub_test]
+      - [0x005160, asm, main_post]
+      - [0x1331B0, bin, vutext]
+      - [0x137D00, bin, uncached]
+      - [0x2A4BE0, bin, uncached_pad]
+      - [0x2A4C00, data, data]
+      - [0x30A4F0, bin, data_pad]
+      - [0x30A500, rodata, rodata]
+
+  - name: rodata_pad
+    type: bin
+    start: 0x3156C0
+    vram: 0x004146C0
+
+  - name: gcc_except_table
+    type: bin
+    start: 0x315700
+    vram: 0x00414700
+
+  - name: sdata_seg
+    type: code
+    start: 0x315880
+    vram: 0x00414880
+    subsegments:
+      - [0x315880, sdata, sdata]
+
+  - name: sdata_irx_pad
+    type: bin
+    start: 0x319330
+    vram: 0x00418330
+
+  - name: irx
+    type: bin
+    start: 0x31A000
+    vram: 0x01800000
+
+  - name: elf_tail
+    type: bin
+    start: 0x347540
+    vram: 0xF1000000
+
+  - [0x34C804]
