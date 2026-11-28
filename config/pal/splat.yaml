@@ -54,6 +54,8 @@ segments:
       - [0x001000, asm, main_pre]
       - [0x004380, c, amx/amx_actor]
       - [0x004470, asm, main_mid]
+      - [0x004B20, c, amx/amx_actor_anim]
+      - [0x004CE0, asm, main_mid_2]
       - [0x005150, c, stub_test]
       - [0x005160, asm, main_post]
       - [0x1331B0, bin, vutext]

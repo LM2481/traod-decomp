@@ -20,6 +20,11 @@
       "name": "amx/amx_actor",
       "target_path": "build/src/amx/amx_actor.o",
       "base_path": "build/src/amx/amx_actor.o"
+    },
+    {
+      "name": "amx/amx_actor_anim",
+      "target_path": "build/src/amx/amx_actor_anim.o",
+      "base_path": "build/src/amx/amx_actor_anim.o"
     }
   ]
 }
