@@ -1,7 +1,9 @@
 #include "sdk/eetypes.h"
 
 typedef struct ActorObj {
-    u8 pad0[0xD60];
+    u8 pad0[0xD54];
+    f32 unk_D54;
+    u8 pad_D58[0xD60 - 0xD58];
     s16 state;
     s16 superState;
     s16 prevState;
@@ -9,6 +11,7 @@ typedef struct ActorObj {
     u8* info;
     u8 pad2[0xF64 - 0xF58];
     u8* superInfo;
+    u8 pad3[0xF70 - 0xF68];
 } ActorObj;
 
 typedef struct Actor {
@@ -17,6 +20,22 @@ typedef struct Actor {
     u8 pad1[0x184 - 0x180];
     u32 charFlags;
 } Actor;
+
+typedef struct ActorPool {
+    s32 count;
+    u8 pad[0xC];
+    ActorObj actors[1];
+} ActorPool;
+
+typedef struct GameState {
+    u8 pad[0x18C];
+    void* player;
+} GameState;
+
+extern ActorPool D_00419180;
+extern GameState* D_00418914;
+
+s32 func_001368D0(void* player);
 
 s32 GetID(void* amx, s32* params) {
     Actor* actor = (Actor*)params[1];
@@ -65,4 +84,8 @@ s32 SetCharFlags(void* amx, s32* params) {
         actor->charFlags &= ~(u32)params[2];
     }
     return 0;
+}
+
+s32 GetCharFlags(void* amx, s32* params) {
+    return ((Actor*)params[1])->charFlags;
 }
