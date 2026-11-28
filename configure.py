@@ -80,7 +80,7 @@ def write_ninja(
         "ninja_required_version = 1.5",
         "",
         "AS = mipsel-linux-gnu-as",
-        "CC = ee-gcc",
+        "CC = /opt/ee-gcc2.9-991111/compilers/ps2/ee-gcc2.9-991111/bin/ee-gcc",
         "CXX = ee-g++",
         "LD = mipsel-linux-gnu-ld",
         "OBJCOPY = mipsel-linux-gnu-objcopy",

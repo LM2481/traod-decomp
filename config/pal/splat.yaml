@@ -52,6 +52,8 @@ segments:
     vram: 0x00100000
     subsegments:
       - [0x001000, asm, main_pre]
+      - [0x004380, c, amx/amx_actor]
+      - [0x004460, asm, main_mid]
       - [0x005150, c, stub_test]
       - [0x005160, asm, main_post]
       - [0x1331B0, bin, vutext]
