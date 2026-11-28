@@ -20,6 +20,7 @@ build.ninja
 undefined_funcs_auto.txt
 undefined_syms_auto.txt
 include/macro.inc
+ghidra_project/
 __pycache__/
 *.pyc
 .venv/
