@@ -85,8 +85,8 @@ def write_ninja(
         "LD = mipsel-linux-gnu-ld",
         "OBJCOPY = mipsel-linux-gnu-objcopy",
         "ASFLAGS = -EL -march=r5900 -mabi=eabi -Iinclude",
-        "CFLAGS = -O2 -G8 -Iinclude",
-        "CXXFLAGS = -O2 -G8 -fno-exceptions -fno-rtti -Iinclude",
+        "CFLAGS = -O2 -G0 -Iinclude",
+        "CXXFLAGS = -O2 -G0 -fno-exceptions -fno-rtti -Iinclude",
         "LDFLAGS = -EL -T build/linker.ld -T build/undef_syms.ld -Map build/SLES_512.27.map",
         "",
         "rule as",
@@ -189,7 +189,7 @@ def main() -> int:
     cpp_files = list(src_dir.rglob("*.cpp")) if src_dir.exists() else []
     bin_files = list(assets_dir.rglob("*.bin")) if assets_dir.exists() else []
 
-    generate_undef_syms_ld(asm_files, ROOT / "build" / "undef_syms.ld")
+    generate_undef_syms_ld(asm_files + c_files + cpp_files, ROOT / "build" / "undef_syms.ld")
     write_ninja(asm_files, c_files, cpp_files, bin_files)
     return 0
 

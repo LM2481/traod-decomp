@@ -28,3 +28,7 @@ s32 Ragdoll(void* amx, s32* params) {
 s32 func_001040E8(void* amx, s32* params) {
     return func_00201140(amx, D_003A3D38, -1);
 }
+
+s32 func_00104110(const char* fmt, ...) {
+    return 0;
+}
